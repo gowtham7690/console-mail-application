@@ -1,28 +1,30 @@
 package model;
 
-public class Mail {
-    private String from;
-    private String to;
-    private String subject;
-    private String body;
-    private String status; // inbox, sent, trash, failed
+import java.util.*;
 
-    public Mail(String from, String to, String subject, String body, String status) {
-        this.from = from;
-        this.to = to;
-        this.subject = subject;
-        this.body = body;
-        this.status = status;
+public class User {
+    private String mailId;
+    private String password;
+    private List<Mail> inbox = new ArrayList<>();
+    private List<Mail> sent = new ArrayList<>();
+    private List<Mail> trash = new ArrayList<>();
+    private List<Mail> failedMails = new ArrayList<>();
+
+    public User(String mailId, String password) {
+        this.mailId = mailId;
+        this.password = password;
     }
 
-    public String getFrom() { return from; }
-    public String getTo() { return to; }
-    public String getSubject() { return subject; }
-    public String getBody() { return body; }
-    public String getStatus() { return status; }
+    public String getMailId() { return mailId; }
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
 
-    @Override
-    public String toString() {
-        return "From: " + from + " | To: " + to + " | Subject: " + subject + " | Body: " + body;
+    public List<Mail> getInbox() { return inbox; }
+    public List<Mail> getSent() { return sent; }
+    public List<Mail> getTrash() { return trash; }
+    public List<Mail> getFailedMails() { return failedMails; }
+
+    public void receiveMail(Mail mail) {
+        inbox.add(mail);
     }
 }
